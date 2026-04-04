@@ -467,7 +467,13 @@ if has_websocket:
     factory = autobahn.twisted.websocket.WebSocketServerFactory("ws://localhost")
     factory.externalPort = None
     factory.protocol = WebSocketEngineProtocol
-    factory.setProtocolOptions(maxMessagePayloadSize=512, maxFramePayloadSize=512, tcpNoDelay=False)
+
+    # Increased payload limits to support real IRC traffic
+    factory.setProtocolOptions(
+      maxMessagePayloadSize=1024 * 1024,
+      maxFramePayloadSize=1024 * 1024,
+      tcpNoDelay=True
+    )
+
     resource = WebSocketResource(factory)
     return resource
-
