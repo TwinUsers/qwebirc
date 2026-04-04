@@ -20,7 +20,7 @@ def jarit(src):
   data = p.communicate()[0]
   if p.wait() != 0:
     raise MinifyException("an error occured")
-  return data
+  return data.decode("utf-8")
 
 JAVA_WARNING_SURPRESSED = False
 def jmerge_files(prefix, suffix, output, files, *args, **kwargs):
