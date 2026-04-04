@@ -95,16 +95,16 @@ if options.clogfile:
   args2+=["--logfile", options.clogfile]
 
 if options.sslcertificate and options.sslkey:
-  args2+=["--certificate", options.sslcertificate, "--privkey", options.sslkey, "--https", options.port]
+  args2+=["--certificate", options.sslcertificate, "--privkey", options.sslkey, "--https", str(options.port)]
   if options.sslchain:
     args2+=["--certificate-chain", options.sslchain]
 else:
-  args2+=["--port", options.port]
+  args2+=["--port", str(options.port)]
 
 args2+=["--ip", options.ip]
 
 if os.name == "posix" and os.getuid() == 0:
-  print >>sys.stderr, "refusing to run as root"
-  os.exit(1)
+  print("refusing to run as root", file=sys.stderr)
+  sys.exit(1)
 
 run_twistd(args1, args2)
